@@ -1,0 +1,23 @@
+{
+  "name": "stanza",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual-poetry and typographic-poster studio with look-decide-act companion, private Voice Card, layout proof engine, and MCP.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages": "VITE_PAGES_MODE=1 vite build --base=./",
+    "test": "node --test tests/unit/*.test.mjs",
+    "check:budget": "node scripts/check-bundle-budget.mjs",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "check": "npm run check:hygiene && npm test && npm run build && npm run check:budget",
+    "mcp:stdio": "node scripts/mcp-stdio.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "provision": "node scripts/provision-cf.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.maximusmaximus/stanza",
+  "title": "Stanza",
+  "description": "Visual-poetry poster studio with companion move proposals, WCAG layout proof engine, SVG export, and remote MCP.",
+  "websiteUrl": "https://stanza.maxinfeld-artshow.workers.dev",
+  "repository": { "url": "https://github.com/maximusmaximus/stanza", "source": "github" },
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://stanza.maxinfeld-artshow.workers.dev/mcp" }]
+}

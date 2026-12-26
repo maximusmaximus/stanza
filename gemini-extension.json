@@ -1,0 +1,7 @@
+{
+  "name": "stanza",
+  "version": "1.0.0",
+  "description": "Visual-poetry poster studio with layout proof engine and MCP.",
+  "mcpServers": { "stanza": { "httpUrl": "https://stanza.maxinfeld-artshow.workers.dev/mcp", "timeout": 30000 } },
+  "contextFileName": "GEMINI.md"
+}

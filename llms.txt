@@ -1,0 +1,8 @@
+# Stanza
+
+Visual-poetry poster studio built from https://github.com/maximusmaximus/atelier.
+
+- Live: https://stanza.maxinfeld-artshow.workers.dev
+- Pages: https://maximusmaximus.github.io/stanza/
+- MCP: https://stanza.maxinfeld-artshow.workers.dev/mcp
+- Stdio: `node scripts/mcp-stdio.mjs`

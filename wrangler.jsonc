@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stanza",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/healthz", "/mcp", "/.well-known/*", "/llms.txt", "/s/*", "/og/*", "/api/*", "/ws/*", "/privacy", "/terms"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_NAME": "stanza",
+    "APP_TITLE": "Stanza",
+    "SPEC_REPO": "maximusmaximus/atelier",
+    "PAGES_URL": "https://maximusmaximus.github.io/stanza/"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PAIRING_ROOM", "class_name": "PairingRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PairingRoom"] }
+  ],
+  "env": {
+    "staging": {
+      "name": "stanza-staging",
+      "vars": { "APP_NAME": "stanza", "APP_TITLE": "Stanza (Staging)", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/stanza/" }
+    },
+    "production": {
+      "name": "stanza",
+      "vars": { "APP_NAME": "stanza", "APP_TITLE": "Stanza", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/stanza/" }
+    }
+  }
+}

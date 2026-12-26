@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Stanza — Visual-Poetry &amp; Poster Studio</title>
+  <link rel="mcp" href="/mcp" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" role="status" aria-label="Loading Stanza">
+    <svg viewBox="0 0 96 64" width="96" height="64" aria-hidden="true">
+      <line class="verse-line" x1="12" y1="14" x2="84" y2="14" />
+      <line class="verse-line" x1="12" y1="26" x2="72" y2="26" />
+      <line class="verse-line" x1="12" y1="38" x2="60" y2="38" />
+      <line class="verse-line" x1="12" y1="50" x2="46" y2="50" />
+      <circle class="verse-dot" cx="55" cy="50" r="3" />
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>Stanza</h1>
+      <p class="subtitle">Visual-poetry &amp; typographic-poster studio with a look-decide-act companion and live proof pass.</p>
+    </div>
+    <div id="pages-banner" class="banner" hidden>
+      Static GitHub Pages demo — cloud sync, phone remote pairing &amp; live OG cards run on <a href="https://stanza.maxinfeld-artshow.workers.dev">Stanza Cloud</a>.
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel stage-panel" aria-labelledby="stage-h">
+      <div class="head">
+        <h2 id="stage-h">Page &amp; Photo</h2>
+        <button class="info-btn" type="button" aria-label="About Page and Photo" aria-expanded="false" aria-controls="info-stage">i</button>
+      </div>
+      <div id="info-stage" class="popover" hidden>Poster stage with safe-area guides, ghost proposal preview, and local-only photo drop. Nothing leaves your browser unless you share.</div>
+      <canvas id="poster-canvas" width="600" height="750" aria-label="Stanza poster preview"></canvas>
+      <div class="row">
+        <select id="preset-select" aria-label="Choose starter preset">
+          <option value="starter">Harbor Dusk</option>
+          <option value="paper">Morning Desk</option>
+        </select>
+        <select id="size-select" aria-label="Poster size">
+          <option value="portrait">Portrait (4:5)</option>
+          <option value="square">Square (1:1)</option>
+          <option value="story">Story (9:16)</option>
+        </select>
+        <button id="guide-btn" type="button">Safe Guides</button>
+      </div>
+    </section>
+
+    <div class="side-stack">
+      <section class="panel" aria-labelledby="comp-h">
+        <div class="head">
+          <h2 id="comp-h">Companion Tray</h2>
+          <button class="info-btn" type="button" aria-label="About Companion Tray" aria-expanded="false" aria-controls="info-comp">i</button>
+        </div>
+        <div id="info-comp" class="popover" hidden>Look-decide-act loop: proposes one next move as a dry-run ghost before anything changes on your poster.</div>
+        <p id="proposal-text" class="muted">Click Propose Move to see a ghost preview.</p>
+        <div class="row">
+          <select id="mode-select" aria-label="Companion mode">
+            <option value="plan_first">Plan first</option>
+            <option value="act_first">Act first</option>
+          </select>
+          <button id="propose-btn" type="button" class="primary">Propose Move</button>
+          <button id="accept-btn" type="button" disabled>Accept</button>
+          <button id="decline-btn" type="button" disabled>Decline</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="voice-h">
+        <div class="head">
+          <h2 id="voice-h">Voice Card (Private)</h2>
+          <button class="info-btn" type="button" aria-label="About Voice Card" aria-expanded="false" aria-controls="info-voice">i</button>
+        </div>
+        <div id="info-voice" class="popover" hidden>Private tone, max words per line, and phrases to avoid. Never included in public share links.</div>
+        <label for="tone-input">Tone</label>
+        <input id="tone-input" type="text" value="sparse, concrete, observational" />
+        <label for="avoid-input">Phrases to avoid (comma-separated)</label>
+        <input id="avoid-input" type="text" value="timeless, whispering winds, echoes of eternity" />
+        <label for="line-input">Add your own line</label>
+        <div class="row">
+          <input id="line-input" type="text" placeholder="Type a line of verse..." />
+          <button id="add-line-btn" type="button">Add</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="proof-h">
+        <div class="head">
+          <h2 id="proof-h">Proof Panel</h2>
+          <button class="info-btn" type="button" aria-label="About Proof Panel" aria-expanded="false" aria-controls="info-proof">i</button>
+        </div>
+        <div id="info-proof" class="popover" hidden>Checks all four layout invariants: safe area, no overlap, WCAG contrast bound, and reading order.</div>
+        <ul id="proof-list" class="proof-list"></ul>
+        <button id="fix-btn" type="button">Auto-Fix Flagged Rules</button>
+      </section>
+
+      <section class="panel" aria-labelledby="share-h">
+        <div class="head">
+          <h2 id="share-h">Export, Pairing &amp; Share</h2>
+          <button class="info-btn" type="button" aria-label="About Export Pairing and Share" aria-expanded="false" aria-controls="info-share">i</button>
+        </div>
+        <div id="info-share" class="popover" hidden>Export SVG, PNG, or .stanza.json; generate a remixable share URL (Voice Card stripped); or pair a phone remote.</div>
+        <div class="row">
+          <button id="svg-btn" type="button">Export SVG</button>
+          <button id="png-btn" type="button">Export PNG</button>
+          <button id="json-btn" type="button">Export JSON</button>
+          <button id="share-btn" type="button" class="primary">Copy Share Link</button>
+          <button id="pair-btn" type="button">Pair Phone</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a href="/privacy">Privacy &amp; Cookies</a> ·
+    <a href="/terms">Terms</a> ·
+    <a href="/llms.txt">For AI Agents (MCP / llms.txt)</a> ·
+    <a href="https://github.com/maximusmaximus/stanza">GitHub</a> ·
+    <a href="https://github.com/maximusmaximus/atelier">Atelier Spec</a>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
