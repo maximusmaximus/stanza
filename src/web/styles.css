@@ -6,7 +6,7 @@
 @media (prefers-color-scheme: light) {
   :root {
     --bg: #f6f2e9; --card: #ffffff; --fg: #1b2029; --muted: #4b556b;
-    --line: #d9d4c7; --accent: #c4492f;
+    --line: #d9d4c7; --accent: #9b321c; --btn-fg: #ffffff; --ok: #166534; --warn: #92400e;
   }
 }
 * { box-sizing: border-box; }
@@ -41,7 +41,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .head h2 { margin: 0; font-size: 1.05rem; }
 button, input, select { min-width: 44px; min-height: 44px; font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: .45rem .8rem; }
 button { cursor: pointer; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 700; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--btn-fg, #111111); font-weight: 700; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .info-btn { border-radius: 999px; width: 44px; padding: 0; font-weight: 700; background: transparent; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

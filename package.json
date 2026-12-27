@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:pages": "VITE_PAGES_MODE=1 vite build --base=./",
     "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
     "check:budget": "node scripts/check-bundle-budget.mjs",
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "check": "npm run check:hygiene && npm test && npm run build && npm run check:budget",
@@ -17,6 +18,8 @@
     "provision": "node scripts/provision-cf.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "vite": "^6.0.0",
     "wrangler": "^4.177.0"
   }

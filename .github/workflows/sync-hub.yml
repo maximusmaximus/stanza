@@ -15,7 +15,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Dispatch update to maximusmaximus/atelier if ATELIER_HUB_TOKEN is configured
         env:
           ATELIER_HUB_TOKEN: ${{ secrets.ATELIER_HUB_TOKEN }}

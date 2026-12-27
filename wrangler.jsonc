@@ -16,6 +16,15 @@
     "SPEC_REPO": "maximusmaximus/atelier",
     "PAGES_URL": "https://maximusmaximus.github.io/stanza/"
   },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "stanza-db", "database_id": "3ad8b72c-0307-45ce-a294-bb7518ffadf7" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "stanza-media" }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "65a423119a4b4f0c95381c80cf2ae6a5" }
+  ],
   "durable_objects": {
     "bindings": [
       { "name": "PAIRING_ROOM", "class_name": "PairingRoom" }
@@ -31,7 +40,16 @@
     },
     "production": {
       "name": "stanza",
-      "vars": { "APP_NAME": "stanza", "APP_TITLE": "Stanza", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/stanza/" }
+      "vars": { "APP_NAME": "stanza", "APP_TITLE": "Stanza", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/stanza/" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "stanza-db", "database_id": "3ad8b72c-0307-45ce-a294-bb7518ffadf7" }
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "stanza-media" }
+      ],
+      "kv_namespaces": [
+        { "binding": "KV", "id": "65a423119a4b4f0c95381c80cf2ae6a5" }
+      ]
     }
   }
 }

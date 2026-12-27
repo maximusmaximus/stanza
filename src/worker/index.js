@@ -2,6 +2,7 @@ import { classifyActor } from "../core/actor.js";
 import { createCanvasBuffer, fillRect, fillCircle, hexToRgb, encodePng } from "../core/png.js";
 import { APP_META, PRESETS, proofPoster, decodeSharePayload, validateRecipe, stripPrivateFields, createPairingCode, isPairingActive } from "../core/stanza.js";
 import { buildTools, handleMcpRpc } from "../mcp/server.js";
+import { verifyGoogleIdToken, recordUsage } from "./auth.js";
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -96,7 +97,19 @@ export async function handleRequest(request, env = {}) {
   const headers = { ...CORS, "x-atelier-detected-actor": actor };
 
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-  if (url.pathname === "/healthz") return new Response(JSON.stringify({ ok: true, app: "stanza", actor }), { status: 200, headers: { ...headers, "content-type": "application/json" } });
+  if (url.pathname === "/healthz") return new Response(JSON.stringify({ ok: true, app: "stanza", actor, bindings: { db: Boolean(env.DB), r2: Boolean(env.MEDIA), kv: Boolean(env.KV), do: Boolean(env.PAIRING_ROOM) } }), { status: 200, headers: { ...headers, "content-type": "application/json" } });
+  if (url.pathname === "/api/v1/auth/verify" && request.method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const out = await verifyGoogleIdToken(body.idToken, env.GOOGLE_CLIENT_ID);
+    return new Response(JSON.stringify(out), { status: out.ok ? 200 : (out.configured ? 401 : 501), headers: { ...headers, "content-type": "application/json" } });
+  }
+  if (url.pathname === "/api/v1/stats") {
+    let rows = [];
+    if (env.DB) {
+      try { const res = await env.DB.prepare("SELECT day, actor_kind, event, count FROM usage_counters ORDER BY day DESC LIMIT 50").all(); rows = res.results || []; } catch {}
+    }
+    return new Response(JSON.stringify({ app: "stanza", dbConfigured: Boolean(env.DB), rows }), { status: 200, headers: { ...headers, "content-type": "application/json" } });
+  }
   if (url.pathname === "/privacy") return new Response(legalHtml("privacy"), { status: 200, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
   if (url.pathname === "/terms") return new Response(legalHtml("terms"), { status: 200, headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
   if (url.pathname === "/llms.txt") return new Response(llmsTxt(baseUrl, env), { status: 200, headers: { ...headers, "content-type": "text/markdown; charset=utf-8" } });
@@ -106,6 +119,7 @@ export async function handleRequest(request, env = {}) {
   if (url.pathname === "/mcp") {
     if (request.method === "GET") return new Response(JSON.stringify({ endpoint: `${baseUrl}/mcp`, tools: buildTools().map((t) => t.name) }), { status: 200, headers: { ...headers, "content-type": "application/json" } });
     if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers });
+    await recordUsage(env, actor, "mcp_call");
     try {
       const result = await handleMcpRpc(await request.json(), { baseUrl });
       return new Response(JSON.stringify(result), { status: 200, headers: { ...headers, "content-type": "application/json" } });
